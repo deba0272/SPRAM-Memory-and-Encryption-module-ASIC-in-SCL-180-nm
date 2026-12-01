@@ -21,7 +21,7 @@ flowchart TD
     D["Encryption RTL"] --> E["Logic synthesis"]
     E --> F["Gate-level netlist"]
     F["Gate-level netlist"] --> G["Physical Design Flow"]
-    G["Physical Design Flow] --> H["Layout"]
+    G["Physical Design Flow"] --> H["Layout"]
     H["Layout"] --> B["Cadence Abstract Generator"]
     B --> C["Macro LEF"]
     C --> I["Chip-level integration"]
