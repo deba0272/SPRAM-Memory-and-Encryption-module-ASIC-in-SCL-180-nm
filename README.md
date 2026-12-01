@@ -34,17 +34,41 @@ flowchart TD
 
 ## Macro LEF generation
 
-**Cadence Abstract Generator was used to generate the LEF files for the macros.** Each LEF describes the macro footprint, the metal shapes available for pin connections, and the regions that must remain clear of top-level routing.
+**Cadence Abstract Generator was used to generate the LEF files for the macros.** Each LEF describes the macro footprint, the metal shapes available for pin connections, and the regions that must remain clear of top-level routing. M2 Layer is used for defining the texts and the drawing used for the macros output and input signals to reach to the P&R boundary.
+
+USED: P&R Boundary
 
 | Step | What it establishes |
 | --- | --- |
 | 1. Read the layout | Load the macro layout with its process layer definitions. |
 | 2. Define the boundary | Establish the footprint and origin used for macro placement. |
 | 3. Identify the pins | Associate signal, power, and ground terminals with accessible metal shapes. |
-| 4. Extract routing obstructions | Identify occupied regions on each routing layer. |
+| 4. Extract and Abstract routing obstructions | Identify occupied regions on each routing layer. |
 | 5. Export and review the LEF | Check dimensions, pin names, bus indices, pin layers, and obstructions against the source layout and logical interface. |
 
 The **macro LEF** guides placement and routing. The **macro GDSII** supplies the detailed internal geometry when the final chip layout is assembled. Both views must agree on the macro origin, orientation, and pin locations.
+
+## Macro LEF Generation with Cadence Abstract Generator
+
+Cadence Abstract Generator was used to generate LEF abstracts for five macros in the SCL 180 nm design. Each abstract describes the macro boundary, pin locations, and routing obstructions used during chip-level placement and routing.
+
+<!-- Replace the numbered labels with the actual macro names before publishing. -->
+
+| Macro 1 | Macro 2 |
+|:---:|:---:|
+| ![Macro 1 layout abstract](https://github.com/user-attachments/assets/076049ae-7876-451b-96a0-4b7d9cc2ac69) |  ![Macro 1 layout abstract](https://github.com/user-attachments/assets/6c2f497d-b438-4a33-a461-594e1b134f0d) |
+
+| Macro 3 | Macro 4 |
+|:---:|:---:|
+| ![Macro 3 layout abstract](images/macro-3.png) | ![Macro 4 layout abstract](images/macro-4.png) |
+
+**Macro 5**
+
+![Macro 5 layout abstract](images/macro-5.png)
+
+
+
+
 
 ## Physical implementation
 
