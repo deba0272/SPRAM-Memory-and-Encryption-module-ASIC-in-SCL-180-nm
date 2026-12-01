@@ -89,5 +89,16 @@ Cadence Abstract Generator was used to generate LEF abstracts for five macros in
 | **Recipient** | ChipIN team, C-DAC Bengaluru |
 | **Status** | Onhold |
 
+**Final GDSII**
+
+ ![Design](https://github.com/user-attachments/assets/57758f09-a7c9-41b1-80c2-d10ed3659409)
+
 > **Confidentiality**  
 > This page documents the public implementation flow. The memory organization, encryption architecture, RTL, netlists, detailed layouts, verification reports, and fabrication database are confidential.
+
+
+## Learning and Hands-on Practice
+
+Interested in learning how to generate macro LEF files with **Cadence Abstract Generator** or how the other Cadence tools fit into the **RTL-to-GDSII flow**? Feel free to reach out. I’m available by email to discuss hands-on exercises in macro abstraction, synthesis, place and route, and physical verification.
+
+**Email:** [nita.debajyotiece@gmail.com](mailto:nita.debajyotiece@gmail.com)
