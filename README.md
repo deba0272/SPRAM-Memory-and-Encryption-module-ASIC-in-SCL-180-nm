@@ -20,18 +20,18 @@ flowchart TD
     B --> C["Macro LEF"]
     D["Encryption RTL"] --> E["Logic synthesis"]
     E --> F["Gate-level netlist"]
-    F["Gate-level netlist"] --> Z["Physical Design Flow]
-    Z["Physical Design Flow] --> X["Layout"]
-    X["Layout"] --> B["Cadence Abstract Generator"]
-    F --> C["Macro LEF"]
-    C --> G["Chip-level integration"]
-    F --> G
-    G --> H["Floorplan and power distribution"]
-    H --> I["Placement, clock tree and routing"]
-    I --> J["Post-route checks and stream-out"]
-    K["Detailed macro and standard-cell layouts"] --> J
-    J --> L["Final GDSII"]
-    L --> M["Submission to ChipIN at C-DAC Bengaluru"]
+    F["Gate-level netlist"] --> G["Physical Design Flow]
+    G["Physical Design Flow] --> H["Layout"]
+    H["Layout"] --> B["Cadence Abstract Generator"]
+    B --> C["Macro LEF"]
+    C --> I["Chip-level integration"]
+    C --> I
+    I --> J["Floorplan and power distribution"]
+    J --> K["Placement, clock tree and routing"]
+    K --> L["Post-route checks and stream-out"]
+    M["Detailed macro and standard-cell layouts"] --> L
+    L --> N["Final GDSII"]
+    N --> O["Submission to ChipIN at C-DAC Bengaluru"]
 ```
 
 ## Macro LEF generation
