@@ -60,15 +60,11 @@ Cadence Abstract Generator was used to generate LEF abstracts for five macros in
 
 | Macro 3 | Macro 4 |
 |:---:|:---:|
-| ![Macro 3 layout abstract](images/macro-3.png) | ![Macro 4 layout abstract](images/macro-4.png) |
+| ![Macro 3 layout abstract](https://github.com/user-attachments/assets/0b74340c-31c2-4814-baf7-cd7595975bd7)| ![Macro 4 layout abstract](https://github.com/user-attachments/assets/e363b691-eb65-4013-871e-8fde7966c24b)|
 
 **Macro 5**
 
-![Macro 5 layout abstract](images/macro-5.png)
-
-
-
-
+ ![Macro 5 layout abstract](https://github.com/user-attachments/assets/9a283ae7-8d1d-450a-a234-90f7133de250)
 
 ## Physical implementation
 
