@@ -20,7 +20,7 @@ flowchart TD
     B --> C["Macro LEF"]
     D["Encryption RTL"] --> E["Logic synthesis"]
     E --> F["Gate-level netlist"]
-    F["Gate-level netlist"] --> G["Physical Design Flow]
+    F["Gate-level netlist"] --> G["Physical Design Flow"]
     G["Physical Design Flow] --> H["Layout"]
     H["Layout"] --> B["Cadence Abstract Generator"]
     B --> C["Macro LEF"]
