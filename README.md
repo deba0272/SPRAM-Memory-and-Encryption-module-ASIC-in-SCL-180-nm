@@ -87,7 +87,7 @@ Cadence Abstract Generator was used to generate LEF abstracts for five macros in
 | **Process** | SCL 180 nm CMOS |
 | **Submitted deliverable** | Final chip-level GDSII |
 | **Recipient** | ChipIN team, C-DAC Bengaluru |
-| **Status** | Onhold |
+| **Status** | DRC & LVS Clean |
 
 **Final GDSII**
 
