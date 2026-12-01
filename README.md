@@ -23,9 +23,7 @@ flowchart TD
     F["Gate-level netlist"] --> G["Physical Design Flow"]
     G["Physical Design Flow"] --> H["Layout"]
     H["Layout"] --> B["Cadence Abstract Generator"]
-    B --> C["Macro LEF"]
     C --> I["Chip-level integration"]
-    C --> I
     I --> J["Floorplan and power distribution"]
     J --> K["Placement, clock tree and routing"]
     K --> L["Post-route checks and stream-out"]
