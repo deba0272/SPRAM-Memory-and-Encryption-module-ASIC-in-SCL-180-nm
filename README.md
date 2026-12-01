@@ -1,1 +1,71 @@
 # SPRAM-Memory-and-Encryption-module-ASIC-in-SCL-180-nm
+
+# Memory and Encryption ASIC in SCL 180 nm
+
+![Technology: SCL 180 nm](https://img.shields.io/badge/Technology-SCL%20180%20nm-24558A) ![Design flow: RTL to GDSII](https://img.shields.io/badge/Design%20flow-RTL%20to%20GDSII-5B4193) ![Status: Submitted for fabrication](https://img.shields.io/badge/Status-Submitted%20for%20fabrication-23704F)
+
+This ASIC integrates a memory block and on-chip encryption hardware in the **SCL 180 nm CMOS process**. The project spans memory layout, encryption RTL, macro abstraction, and chip-level physical implementation.
+
+**Tapeout milestone** · The RTL-to-GDSII flow is complete. The final GDSII was submitted to the **ChipIN team at C-DAC Bengaluru** for fabrication.
+
+[Design flow](#design-flow) · [Macro LEF generation](#macro-lef-generation) · [Physical implementation](#physical-implementation) · [Fabrication handoff](#fabrication-handoff)
+
+## Design flow
+
+The memory layout and encryption RTL enter the flow through different paths. They meet at chip-level integration, where the logical connectivity must agree with the physical pins available to the router.
+
+```mermaid
+flowchart TD
+    A["Memory block layout"] --> B["Cadence Abstract Generator"]
+    B --> C["Macro LEF"]
+    D["Encryption RTL"] --> E["Logic synthesis"]
+    E --> F["Gate-level netlist"]
+    C --> G["Chip-level integration"]
+    F --> G
+    G --> H["Floorplan and power distribution"]
+    H --> I["Placement, clock tree and routing"]
+    I --> J["Post-route checks and stream-out"]
+    K["Detailed macro and standard-cell layouts"] --> J
+    J --> L["Final GDSII"]
+    L --> M["Submission to ChipIN at C-DAC Bengaluru"]
+```
+
+## Macro LEF generation
+
+**Cadence Abstract Generator was used to generate the LEF files for the macros.** Each LEF describes the macro footprint, the metal shapes available for pin connections, and the regions that must remain clear of top-level routing.
+
+| Step | What it establishes |
+| --- | --- |
+| 1. Read the layout | Load the macro layout with its process layer definitions. |
+| 2. Define the boundary | Establish the footprint and origin used for macro placement. |
+| 3. Identify the pins | Associate signal, power, and ground terminals with accessible metal shapes. |
+| 4. Extract routing obstructions | Identify occupied regions on each routing layer. |
+| 5. Export and review the LEF | Check dimensions, pin names, bus indices, pin layers, and obstructions against the source layout and logical interface. |
+
+The **macro LEF** guides placement and routing. The **macro GDSII** supplies the detailed internal geometry when the final chip layout is assembled. Both views must agree on the macro origin, orientation, and pin locations.
+
+## Physical implementation
+
+| Stage | Implementation detail |
+| --- | --- |
+| **01 · RTL and interfaces** | Describe the encryption logic in RTL and define its top-level connections. Keep port names, directions, and bus ordering consistent across logical and physical views. |
+| **02 · Logic synthesis** | Apply timing constraints and map the digital logic to SCL 180 nm standard cells. The resulting gate-level netlist defines connectivity for physical implementation. |
+| **03 · Design import** | Load the netlist, timing constraints, technology LEF, cell and macro LEFs, and timing libraries. Resolve each macro instance to its physical master. |
+| **04 · Floorplanning** | Define the die and core boundaries, orient the macros, and assign top-level pins. Reserve routing space near macro pins and supply connections. |
+| **05 · Power planning** | Build the power and ground distribution network and connect it to the macro supply pins and standard-cell rows. |
+| **06 · Placement and clock tree synthesis** | Place the standard cells around the macros. Build the clock tree and review congestion, clock skew, and timing. |
+| **07 · Signal routing** | Route the top-level connections to macro and standard-cell pins using the process routing rules and LEF obstructions. |
+| **08 · Post-route review** | Review connectivity, extract routing parasitics, and analyze timing. Physical verification covers design-rule checking (DRC) and layout-versus-schematic (LVS) comparison. |
+| **09 · GDSII stream-out** | Assemble the routed top level with the detailed macro and standard-cell layouts. Apply the process layer map and review the exported hierarchy. |
+
+## Fabrication handoff
+
+| Item | Project record |
+| --- | --- |
+| **Process** | SCL 180 nm CMOS |
+| **Submitted deliverable** | Final chip-level GDSII |
+| **Recipient** | ChipIN team, C-DAC Bengaluru |
+| **Status** | Submitted for fabrication |
+
+> **Confidentiality**  
+> This page documents the public implementation flow. The memory organization, encryption architecture, RTL, netlists, detailed layouts, verification reports, and fabrication database are confidential.
