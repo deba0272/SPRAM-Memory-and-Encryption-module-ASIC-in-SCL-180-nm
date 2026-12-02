@@ -29,7 +29,6 @@ flowchart TD
     K --> L["Post-route checks and stream-out"]
     M["Detailed macro and standard-cell layouts"] --> L
     L --> N["Final GDSII"]
-    N --> O["Submission to ChipIN at C-DAC Bengaluru"]
 ```
 
 ## Macro LEF generation
