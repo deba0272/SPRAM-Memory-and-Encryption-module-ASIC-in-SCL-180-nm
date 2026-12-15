@@ -2,7 +2,7 @@
 
 # Memory and Encryption ASIC in SCL 180 nm
 
-![Technology: SCL 180 nm](https://img.shields.io/badge/Technology-SCL%20180%20nm-24558A) ![Design flow: RTL to GDSII](https://img.shields.io/badge/Design%20flow-RTL%20to%20GDSII-5B4193) ![Status: Submitted for fabrication](https://img.shields.io/badge/Status-Submitted%20for%20fabrication-23704F)
+![Technology: SCL 180 nm](https://img.shields.io/badge/Technology-SCL%20180%20nm-24558A) ![Design flow: RTL to GDSII](https://img.shields.io/badge/Design%20flow-RTL%20to%20GDSII-5B4193) ![Status: Next Shuttle for fabrication](https://img.shields.io/badge/Status-Submitted%20for%20fabrication-23704F)
 
 This ASIC integrates a SPRAM memory block and a small part of encryption hardware modules in the **SCL 180 nm CMOS process**. The project spans memory layout, encryption RTL, macro abstraction, and chip-level physical implementation.
 
